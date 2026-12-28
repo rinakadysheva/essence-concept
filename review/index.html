@@ -51,7 +51,7 @@ nav{display:flex;padding:3px;gap:3px}#overview{flex:1;max-width:45%}#step{margin
 <dialog aria-labelledby="heading"><header><h1 id="heading">Экраны</h1><button id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></header><div id="list"></div></dialog>
 <script>
 const frames=[
-['five','Рабочая неделя','five-old'],['editor','Новое событие','edit1'],['palette','Выбор календаря'],['discard2','Несохранённые изменения'],['find2','Поиск событий'],['options2','Вид календаря'],['settings','Настройки календаря','settings-old'],['alerts','Уведомления','alerts-old'],['rooms','Переговорные'],['book','Бронирование','book0'],['day','День'],['4day','Четыре дня'],['week3','Вся неделя','week-old'],['month','Месяц'],['agenda','Расписание'],['year','Год'],['night','Тёмная тема'],['tasks','Мои задачи','tasks-old']]
+['five','Рабочая неделя','five-old'],['editor','Новое событие','editOrig'],['palette','Выбор календаря','paletteOrig'],['discard2','Несохранённые изменения','discardOrig'],['findNew','Поиск событий','findOrig'],['options2','Вид календаря','optionsOrig'],['settings','Настройки календаря','settings-old'],['alerts','Уведомления','alerts-old'],['rooms','Переговорные','roomsOrig'],['book','Бронирование','bookOrig'],['day','День','dayOrig'],['4day','Четыре дня','fourOrig'],['week3','Вся неделя','week-old'],['month','Месяц','monthOrig'],['agenda','Расписание','agendaOrig'],['year','Год','yearOrig'],['night','Тёмная тема','nightOrig'],['tasks','Мои задачи','tasks-old']]
 const el=id=>document.getElementById(id), modal=document.querySelector('dialog'), stage=el('stage'),shot=el('shot')
 let current=0,original=false,held=false
 for(const [id,title] of frames){
@@ -70,7 +70,8 @@ function show(old=false){
  el('after').setAttribute('aria-pressed',String(!original))
 }
 function go(){
- current=Math.max(0,frames.findIndex(f=>f[0]===location.hash.slice(1)))
+ const slug=location.hash.slice(1)
+ current=Math.max(0,frames.findIndex(f=>f[0]===(slug==='find2'?'findNew':slug)))
  held=false;show()
  const [,title,base]=frames[current]
  document.title=title+' · Суть'
