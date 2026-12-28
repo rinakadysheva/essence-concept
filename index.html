@@ -832,6 +832,205 @@ main{max-width:none;padding:0}
 .scene .ui .localField .inp{padding-inline:10px}
 @container(max-width:480px){.scene .ui .focusBar .micro{font-size:0;gap:0}.scene .ui .focusBar .focusTask{font-size:14px}}
 
+
+/* Scoped to calendar and tasks, independent of the demonstration host */
+.app-frame:has(.cal-toolbar,#my_tasks_tabs,.tabstrip) {
+ --roomy-paper:var(--color-bg-elevated,var(--paper,#fff));
+ --roomy-base:var(--color-bg,var(--side,#fffcf9));
+ --roomy-border:var(--color-border,var(--line,#e8e0d6));
+ --roomy-fg:var(--color-fg,var(--ink,#1a1612));
+ --roomy-muted:var(--color-fg-muted,var(--sub,#5c534b));
+ --roomy-key:var(--color-accent,var(--metal,#7a5340));
+ --roomy-wash:var(--color-bg-muted,var(--wash,#f5f0ea));
+ --roomy-hover:color-mix(in srgb,var(--roomy-key) 11%,var(--roomy-paper));
+}
+.app-frame:has(.cal-toolbar,#my_tasks_tabs,.tabstrip) .shell-sidebar {width:clamp(244px,19.5vw,284px);background:var(--roomy-base);border-right:1px solid var(--roomy-border)}
+.app-frame:has(.cal-toolbar,#my_tasks_tabs,.tabstrip) .shell-sidebar__brand {gap:10px;display:flex;align-items:center;color:var(--roomy-fg);text-decoration:none}
+.app-frame:has(.cal-toolbar,#my_tasks_tabs,.tabstrip) .shell-sidebar__name {display:flex;gap:7px;align-items:baseline;line-height:1.25}
+.app-frame:has(.cal-toolbar,#my_tasks_tabs,.tabstrip) .shell-sidebar__brandname {font-family:EsLora,Lora,serif;font-size:23px;font-weight:550;letter-spacing:-.05em}
+.app-frame:has(.cal-toolbar,#my_tasks_tabs,.tabstrip) .shell-sidebar__x {font-size:13px;font-weight:500;color:var(--roomy-muted)}
+.app-frame:has(.cal-toolbar,#my_tasks_tabs,.tabstrip) .shell-sidebar__module {font:650 16px/1.3 EsMan,Manrope,sans-serif;letter-spacing:-.02em;color:var(--roomy-muted)}
+.app-frame:has(.cal-toolbar,#my_tasks_tabs,.tabstrip) .shell-action{display:flex;gap:8px;align-items:stretch}
+.app-frame:has(.cal-toolbar,#my_tasks_tabs,.tabstrip) .shell-action :is(.shell-compose,.shell-search-btn){min-height:46px;font-size:16px;border-radius:12px}
+.app-frame:has(.cal-toolbar,#my_tasks_tabs,.tabstrip) .shell-search-btn:not(.shell-search-btn--wide){width:46px;flex-shrink:0;background:var(--roomy-paper);border:1px solid var(--roomy-border);color:var(--roomy-fg)}
+.app-frame:has(.cal-toolbar,#my_tasks_tabs,.tabstrip) .shell-nav-label {font:650 14px/1.4 EsMan,Manrope,sans-serif;letter-spacing:.005em;color:var(--roomy-muted);text-transform:none}
+.app-frame:has(.cal-toolbar,#my_tasks_tabs,.tabstrip) :is(.shell-nav__item,.shell-tree__search,.shell-ws__name,.navrow){font-size:16px;line-height:1.4;min-height:42px}
+.app-frame:has(.cal-toolbar,#my_tasks_tabs,.tabstrip) .shell-apprail{background:var(--roomy-base);border-left:1px solid var(--roomy-border)}
+.app-frame:has(.cal-toolbar,#my_tasks_tabs,.tabstrip) .shell-apprail__item{border-radius:11px;width:42px;min-height:42px}
+.app-frame:has(.cal-toolbar,#my_tasks_tabs,.tabstrip) :is(.shell-nav__item,.shell-apprail__item,.shell-search-btn,.shell-ws__current):hover {background:var(--roomy-hover);color:var(--roomy-key)}
+.app-frame:has(.cal-toolbar,#my_tasks_tabs,.tabstrip) .shell-ws__current{min-height:59px;font-size:16px;border-radius:12px}
+.app-frame:has(.cal-toolbar,#my_tasks_tabs,.tabstrip) :is(.shell-apprail__item,.shell-ws__current,.shell-search-btn,.shell-compose,.shell-nav__item,.tabs__tab):focus-visible{outline:2px solid var(--roomy-key);outline-offset:2px}
+.app-frame .cal-toolbar .cal-period{font:550 clamp(22px,2.1vw,33px)/1.2 EsLora,Lora,serif;letter-spacing:-.04em}
+.app-frame .cal-toolbar :is(.segmented__option,.cal-today-btn){font-size:15px;min-height:38px}
+.app-frame #my_tasks_tabs .tabs__tab{min-height:46px;font-size:16px;font-weight:650}
+.app-frame #my_tasks_list .pm-tasks-table td{font-size:16px;line-height:1.45}
+.app-frame #my_tasks_list .pm-tasks-table th{font:650 14px/1.4 EsMan,Manrope,sans-serif;letter-spacing:.01em;text-transform:none}
+.app-frame #my_tasks_list .pm-tasks-table tbody tr:hover{background:var(--roomy-hover)}
+.app-frame :is(#my_tasks_list, #my_tasks_tabs, form[action*="quick_create"]) :is(input:not([type=checkbox]),select,textarea){font-size:16px}
+@media(max-width:1024px){.app-frame:has(.cal-toolbar,#my_tasks_tabs,.tabstrip) .shell-sidebar{width:232px}}
+
+
+#screen .app-frame{grid-template-columns:clamp(244px,19.5vw,284px) minmax(0,1fr) 60px}
+#screen .shell-sidebar.side{gap:0;overflow:hidden;padding:0;width:100%;display:flex;flex-direction:column}
+#screen .side .square{margin-right:0}
+#screen .shell-sidebar .brandLine{padding:10px 14px;min-height:70px;display:flex;align-items:center;justify-content:space-between}
+#screen .shell-sidebar .es-logo img{height:31px;width:31px}
+#screen .shell-sidebar .brandLine .square{width:34px}
+#screen .shell-sidebar .shell-sidebar__scroll{padding:2px 15px 20px;overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;scrollbar-width:thin;scrollbar-color:transparent transparent}
+#screen .shell-sidebar .shell-sidebar__scroll:hover{scrollbar-color:var(--line) transparent}
+#screen .shell-sidebar .shell-action{margin:0 0 15px}
+.scene .ui .shell-action>:first-child{flex:1}
+.scene .ui .shell-action .action{width:100%;padding-inline:7px;min-height:46px}
+.scene .ui .shell-action .shell-search-btn{height:46px;width:46px;background:var(--paper);border:1px solid var(--line)}
+.scene .ui .shell-action .shell-search-btn:hover{color:var(--metal);background:var(--sand)}
+.scene .ui .shell-ws{border-top:1px solid var(--line);padding:6px 9px;margin-top:auto}
+.scene .ui .shell-ws__current{display:flex;width:100%;padding:7px;gap:10px;align-items:center;text-align:left;font-weight:650}
+.scene .ui .shell-ws__logo{flex:none;width:36px;height:36px;display:grid;place-items:center;background:var(--sand);color:var(--metal);border-radius:12px}
+.scene .ui .wsInfo{flex:auto}
+.scene .ui .wsInfo small{display:block;color:var(--sub);font-size:13px;font-weight:540;margin-top:3px}
+.scene .ui .shell-nav-label{border-top:1px solid var(--line);padding:12px 3px 4px;margin-top:11px;font-size:14px;color:var(--sub);font-weight:680;min-height:44px}
+.scene .ui .shell-nav-label .square{width:31px;min-height:31px}
+.scene .ui .shell-nav-label .es-ic{width:19px}
+.scene .ui .treeFilter{display:flex;gap:7px;align-items:center;background:var(--wash);padding:0 10px;border-radius:11px;margin:6px 0}
+.scene .ui .treeFilter input{font-size:15px;width:100%;height:42px;background:none;border:0;color:var(--ink)}
+.scene .ui .treeFilter svg{width:18px;color:var(--sub)}
+.scene .ui .treeFilter:focus-within{box-shadow:0 0 0 2px var(--metal)}
+.scene .ui .treeFilter input:focus{outline:none}
+#screen .rail{padding:14px 0;gap:5px}
+#screen .rail>*{flex:none}
+#screen .rail .shell-apprail__spacer{flex:1}
+#screen .rail .shell-apprail__div{height:1px;background:var(--line);width:32px;margin:5px 0}
+#screen .rail .shell-apprail__timer:empty{display:none}
+#screen .rail .shell-apprail__item{min-height:42px;width:42px}
+.scene .ui .shell-avatar,.scene .ui .mobileAccount{height:37px;width:37px;display:inline-grid;place-items:center;background:linear-gradient(145deg,var(--metal),color-mix(in srgb,var(--metal) 78%,var(--ink)));color:var(--on);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--edge);font-size:14px;font-weight:700;border-radius:50%}
+.scene .ui .identity{display:flex;gap:13px;align-items:center;font-size:19px;font-weight:650}
+#sheet.atProfile,#sheet.atSpace{width:min(360px,calc(100vw - 20px))}
+@media(min-width:1031px){#sheet.atProfile{margin:10px 65px auto auto}#sheet.atSpace{margin:auto auto 12px 14px}}
+#sheet:is(.atProfile,.atSpace)::backdrop{background:#1a110c22;backdrop-filter:none}
+#screen .cal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 21px}
+#screen :is(.cal-toolbar__left,.cal-toolbar__right,.cal-nav,.segmented,.smallViews){display:flex;align-items:center}
+#screen .cal-toolbar__left{gap:13px;flex-wrap:wrap}
+#screen .cal-nav .square{width:32px}
+#screen .cal-period{font-size:clamp(22px,2.15vw,34px);line-height:1.3;font-family:EsLora,serif;letter-spacing:-.04em}
+#screen .cal-period .year{font:500 .78em EsMan,sans-serif;color:var(--sub)}
+#screen .cal-toolbar__right{gap:7px;margin-left:auto}
+#screen .segmented{background:var(--wash);border-radius:13px;padding:4px;gap:2px}
+#screen .segmented button{min-height:37px;font-size:15px;font-weight:630;letter-spacing:-.02em;padding:5px 10px;border-radius:10px;color:var(--sub)}
+#screen .segmented button:hover{color:var(--metal)}
+#screen .segmented button.chosen{color:var(--ink);background:var(--paper);box-shadow:0 1px 5px #1a110c1a}
+#screen .smallViews{display:none}
+#screen .cal-toolbar__left .weekStats{flex-basis:100%}
+#screen .taskhead{padding-block:14px}
+#screen .taskhead h1{font-size:36px}
+#screen .taskbody{padding-top:12px}
+#screen .taskbody .miniTools{margin-bottom:6px}
+#screen #quick{padding:12px 14px;margin-bottom:12px}
+#screen #quick .pair2{margin-top:8px}
+#screen #quick .field{gap:4px;font-size:14px}
+#screen #quick select{padding-block:7px;min-height:40px;font-size:16px}
+#screen #quick input{background:var(--paper);border-color:var(--line)}
+#screen .drawerNav .shell-sidebar.side{display:flex;padding:0;border:0;background:none}
+#panel .drawerNav .shell-sidebar.side{display:flex;gap:6px;padding:0;border:none;background:none;width:100%}
+#panel .drawerNav .brandLine{display:none}
+#panel .drawerNav .mini{margin:12px auto}
+#panel .drawerNav .shell-action{display:flex;gap:8px}
+#screen .mobilebar strong{margin-right:auto;letter-spacing:-.03em}
+#screen.folded .shell{grid-template-columns:minmax(0,1fr)}
+#screen.folded .side{display:none}
+@media(max-height:710px){#screen .rail{gap:2px;padding:8px 0}#screen .rail .shell-apprail__item{min-height:37px}}
+@container(max-width:1499px){
+#screen .cal-toolbar{gap:10px;padding-block:12px}
+#screen .cal-toolbar__right{margin:0;flex:auto;justify-content:space-between}
+#screen .cal-toolbar__left{flex:auto}
+#screen .cal-toolbar__right .segmented{flex:1;max-width:660px}
+#screen .segmented button{flex:auto}
+}
+@container(max-width:1030px){
+#screen .app-frame{grid-template-columns:minmax(0,1fr)}
+#screen .shell-sidebar.side{display:none}
+#screen .cal-toolbar__left{justify-content:space-between}
+}
+@container(max-width:815px){
+#screen .cal-toolbar__right{display:none}
+#screen .smallViews{display:flex;gap:6px;justify-content:space-between;padding:0 14px 14px}
+#screen .smallViews .soft{font-size:15px;padding-inline:9px}
+#screen .cal-toolbar__left{gap:5px}
+#screen .cal-toolbar{padding:10px 14px}
+#screen .cal-toolbar .cal-period{width:100%;order:-1}
+#screen .cal-toolbar .cal-nav{margin-left:auto}
+#screen .taskhead h1{font-size:29px}
+#screen #quick{padding:8px}
+#screen #quick:not(:focus-within) .pair2{display:none}
+#screen #quick .action{font-size:15px;padding-inline:10px}
+#screen .mobilebar .square{width:34px}
+#screen .mobilebar .mobileAccount{height:33px;width:33px;font-size:12px;margin-left:4px}
+#screen .mobileNav button{font-size:12px}
+#screen .mobileNav .es-ic{height:19px}
+}
+@container(max-width:390px){
+#screen .mobilebar strong{font-size:15px}
+#screen .smallViews .square{width:31px}
+#screen .smallViews .soft{padding-inline:7px;font-size:14px}
+#screen .smallViews .soft .es-ic{display:none}
+#screen .mobileNav button{font-size:11px}
+}
+
+
+#screen #quick>.flow input{flex:1}
+#screen #quick>.flow button{flex:none}
+#screen .cal-toolbar__right .segmented{min-width:0}
+#screen .side .shell-sidebar__scroll>.mini{margin:0 auto 15px}
+#screen .side .shell-ws .wsInfo small{font-size:13px}
+#screen .side .shell-ws .wsInfo{white-space:normal;overflow-wrap:anywhere}
+#screen .shell-sidebar__mark{flex:none}
+#screen .side .shell-sidebar__module{white-space:nowrap}
+#screen .cal-toolbar__left .weekStats{font-size:14px;gap:8px}
+#screen .rail .shell-apprail__bell>.square{position:relative}
+#screen .rail .shell-apprail__bell>.square.pending:after{content:"";position:absolute;top:7px;right:9px;width:7px;height:7px;border-radius:100%;background:var(--metal);border:2px solid var(--base)}
+#screen .taskbody .miniTools button[aria-pressed]:before{content:'';display:block;width:31px;height:19px;border-radius:14px;background:radial-gradient(circle at 9.5px 50%,var(--paper) 6px,transparent 7px),var(--edge)}
+#screen .taskbody .miniTools button[aria-pressed=true]:before{background:radial-gradient(circle at 21.5px 50%,var(--on) 6px,transparent 7px),var(--metal)}
+#screen .taskbody .miniTools button[aria-pressed] svg{display:none}
+@container(max-width:767px){
+#screen .taskhead:has(+.tabstrip) :is(.date,h1,.es-sun){display:none}
+#screen .taskhead:has(+.tabstrip){padding-block:10px}
+#screen .taskhead:has(+.tabstrip) .dayprogress{flex-direction:row;align-items:center;margin:0;font-size:14px}
+#screen .dayprogress progress{max-width:22vw}
+#screen .mobilebar strong{font-size:16px;white-space:nowrap}
+#screen .taskbody .tools .find{display:none}
+#screen .taskbody .miniTools{justify-content:space-between}
+#screen .taskbody .tools .soft{flex:1}
+#screen #quick>.flow button{padding-inline:10px}
+#screen .cal-toolbar__left .weekStats{overflow-wrap:anywhere}
+#screen .cal-toolbar__left .cal-period{font-size:26px}
+}
+@container(768px <= width <= 1030px){
+#screen:not(.folded) .app-frame{grid-template-columns:230px minmax(0,1fr) 54px}
+#screen:not(.folded) .shell-sidebar.side,#screen:not(.folded) .rail{display:flex}
+#screen:not(.folded) .mobilebar,#screen .mobileNav{display:none}
+#screen .shell-sidebar__scroll{padding-inline:10px}
+#screen .shell-sidebar .brandLine{padding-inline:10px}
+#screen .cal-toolbar__left{width:100%}
+#screen .week{overflow-x:auto;grid-template-columns:52px repeat(var(--days),minmax(114px,1fr))}
+#screen .tabstrip{display:grid;grid-template-columns:1fr 1fr}
+#screen .taskbody .tools .find{flex-basis:100%}
+#screen .taskbody .tools .soft{flex:auto}
+#screen .rows .workrow{display:grid;grid-template-columns:32px 1fr 37px;padding:5px 0 10px;gap:0 6px}
+#screen .rows .properties{grid-row:2;grid-column:1/-1;gap:5px;flex-wrap:wrap}
+#screen .rows .tagproject{width:auto}
+#screen .rows .worktitle{padding:7px 0 2px}
+#screen .taskhead .es-sun{width:40%}
+#screen .cal-toolbar__right{display:none}
+#screen .smallViews{display:flex;justify-content:space-between;padding:0 18px 12px}
+#screen .taskhead h1{font-size:30px}
+#screen .taskbody #quick .pair2>*{flex-basis:120px}
+}
+@container(1031px <= width <= 1180px){
+#screen .cal-toolbar__right{gap:4px}
+#screen .cal-toolbar__right .soft span{display:none}
+#screen .cal-toolbar .segmented button{padding-inline:6px}
+}
+@container(min-width:768px){#screen.folded .mobilebar{display:flex}}
+
 </style>
 
 
@@ -944,7 +1143,7 @@ function initial(){
  decisions:[{id:1,task:101,title:'Какую упаковку отдаём в печать?',note:'Вариант с тиснением дороже на 8%, тираж будет готов на день позже.',opts:['Матовая бумага','С тиснением'],author:1,answer:''},{id:2,task:102,title:'Что выпускаем сегодня?',note:'Мобильная версия и форма проверены. Отзывы добавим на следующей неделе.',multi:true,opts:['Опубликовать страницу','Включить форму','Добавить в меню'],author:2,answer:''}],
  todos:[{title:'Отправить бриф',done:false},{title:'Собрать вопросы',done:true}],saved:[],timer:null,space:0,scope:false,mode:'light',big:false,hide:[],calendar:{holidays:true,weekend:w(0)>4,weeknum:false,shade:true,weather:false,holiday:true,stats:false,pm:true,allHours:false},show:['who','project','status','priority','date','number','sub'],done:false}
 }
-let db=initial(),cal=true,after=true,m={d:0,mini:0,view:innerWidth<700?'day':'week'},page=0,filter={},selected=new Set(),bulk=false,boardView=false,quick=false,modalKind='',undo=null,clockTimeout,answers=false,drag=null,collapse=false,query='',modeFilter='mine'
+let db=initial(),cal=true,after=true,m={d:0,mini:0,view:innerWidth<700?'day':'week'},page=0,filter={},selected=new Set(),bulk=false,boardView=false,modalKind='',undo=null,clockTimeout,answers=false,drag=null,collapse=false,query='',modeFilter='mine'
 const color=i=>'c'+i,stamp=()=>Math.max(200,...db.tasks.map(x=>x.id),...db.events.map(x=>x.id))+1
 const getTask=id=>db.tasks.find(x=>x.id===+id),getEv=id=>db.events.find(x=>x.id===+id),done=x=>[4,6,7].includes(x.status)
 const inSpace=x=>db.scope||x.space===db.space,own=x=>x.space===db.space,baseTasks=()=>db.tasks.filter(x=>!x.removed&&inSpace(x)),approvals=()=>db.decisions.filter(a=>inSpace(getTask(a.task))&&!getTask(a.task).removed)
@@ -978,7 +1177,7 @@ function leave(key='close'){
 }
 function closeSheet(){dirty=false;if(sheet.open)sheet.close();panel.innerHTML='';modalKind=''}
 function modal(title,body,foot='',wide=false,focus=''){
- sheet.classList.remove('taskSheet','maximized');dirty=false;modalKind='';panel.innerHTML='<div class="dialogtop flow across"><h2 id="modalHeading">'+esc(title)+'</h2>'+square('close','close','Закрыть')+'</div><div class="modalbody">'+body+'<p class="err" role="alert" hidden></p></div>'+(foot?'<div class="modalfoot">'+foot+'</div>':'')
+ sheet.classList.remove('taskSheet','maximized','atProfile','atSpace');dirty=false;modalKind='';panel.innerHTML='<div class="dialogtop flow across"><h2 id="modalHeading">'+esc(title)+'</h2>'+square('close','close','Закрыть')+'</div><div class="modalbody">'+body+'<p class="err" role="alert" hidden></p></div>'+(foot?'<div class="modalfoot">'+foot+'</div>':'')
  syncInputFormats();sheet.classList.toggle('wide',wide);if(!sheet.open)sheet.showModal()
  panel.querySelector('.modalbody').scrollTop=0
  if(focus)q(panel,focus)?.focus({preventScroll:true})
@@ -993,18 +1192,14 @@ const details=(title,body,on=false)=>`<details ${on?'open':''}><summary>${title}
 const el=k=>q(panel,'[name="'+k+'"]'),val=k=>el(k)?.value.trim()||'',numV=k=>+val(k),checked=k=>!!el(k)?.checked
 function bad(txt,k){const hidden=k&&el(k)?.closest('details');if(hidden)hidden.open=true;const p=q(panel,'.err');p.textContent=txt;p.hidden=false;if(k)el(k)?.focus();p.scrollIntoView({block:'nearest'})}
 function theme(){return square('theme',db.mode==='light'?'moon':'sun',db.mode==='light'?'Тёмная тема':'Светлая тема')}
-const addButton=()=>cal?'<div class="splitadd">'+btn('newEvent',icon('plus')+'Событие','action')+btn('create',icon('down'),'action','Ещё варианты создания','title="Видеовстреча или задача"')+'</div>':btn('newTask',icon('plus')+'Новая задача','action')
-function side(){
- const head='<div class="flow across">'+logo+square('fold','menu','Свернуть меню')+'</div>'+btn('workspace',icon('user')+names[db.space]+icon('down'),'workspace')+switchApp()+addButton()
- return head+(cal?calendarSide():taskSide())
-}
 function paint(){
  document.documentElement.dataset.mode=db.mode
  document.title=cal?'Календарь · Суть':'Мои задачи · Суть'
- const left=q(root,'.side')?.scrollTop||0,top=q(root,'.paper')?.scrollTop||0
+ const left=q(root,'.shell-sidebar__scroll')?.scrollTop||0,top=q(root,'.paper')?.scrollTop||0
  root.className='ui new '+(cal?'calendar':'tasks')+(collapse?' folded':'')+(db.big?' large':'')
- root.innerHTML=`<div class="shell"><aside class="side">${side()}</aside><div class="paper"><div class="mobilebar">${square('drawer','menu','Меню')+logo+btn(cal?'tasks':'calendar',icon(cal?'todo':'cal')+(cal?'Задачи':'Календарь'),'micro otherModule')+addButton()+square('hub','grid','Приложения')}</div>${runningTimer()}${cal?calendarPage():taskPage()}${mobileNav()}</div>${rail()}</div>`
- q(root,'.side').scrollTop=left
+ const content='<div class="paper">'+mobileHead()+runningTimer()+(cal?calendarPage():taskPage())+mobileNav()+'</div>'
+ root.innerHTML=fill(layout().frame,{...frameSlots(),content})
+ q(root,'.shell-sidebar__scroll').scrollTop=left
  q(root,'.paper').scrollTop=top
  clock()
 }
@@ -1013,7 +1208,7 @@ function route(){
  closeSheet()
  const [a,b]=location.hash.slice(1).split(/[-/]/)
  cal=!['tasks','task'].includes(a);after=true;toast.hidden=true;paint()
- q(root,'.paper').scrollTop=0;q(root,'.side').scrollTop=0;window.scrollTo(0,0)
+ q(root,'.paper').scrollTop=0;q(root,'.shell-sidebar__scroll').scrollTop=0;window.scrollTo(0,0)
  if(a==='task'&&getTask(b)&&!getTask(b).removed)taskEditor(getTask(b))
  if(a==='event'&&getEv(b))previewEvent(getEv(b),getEv(b).d)
 }
@@ -1029,14 +1224,14 @@ function taskPage(){
  const header=page<4?'Мои задачи':page===4?'Все задачи':page===5?'Избранное':db.projects[page-10]
  const a=baseTasks().filter(x=>x.d===0&&assigned(x,0)),n=a.filter(done).length
  const top=`<div class="taskhead">${art()}<div class="date">${long[w(0)]}, ${date(0)}</div><h1>${esc(header)}</h1><div class="dayprogress"><progress max="${a.length||1}" value="${n}" aria-label="Прогресс"></progress>За сегодня готово ${n} из ${a.length}</div></div>`
- const nav=page<4?'<div class="tabstrip">'+tabs.map((t,i)=>btn('page:'+i,t+' <b>'+(i===3?approvals().filter(a=>!a.answer).length:tabTasks(i).length)+'</b>',i===page?'chosen':'','','aria-pressed="'+(i===page)+'"')).join('')+'</div>':''
- const scope=btn('scope',icon('grid')+(db.scope?'Все пространства':names[db.space]),'micro')
+ const nav=page<4?fill(frames.tasks.tabs,Object.fromEntries(tabs.map((t,i)=>['tab'+i,btn('page:'+i,t+' <b>'+(i===3?approvals().filter(a=>!a.answer).length:tabTasks(i).length)+'</b>',i===page?'chosen':'','','aria-pressed="'+(i===page)+'"')]))):''
+ const scope=btn('scope',icon(db.scope?'check':'grid')+'Все пространства','micro'+(db.scope?' active':''),'Задачи всех пространств','aria-pressed="'+db.scope+'"')
  if(page===3)return top+nav+'<div class="taskbody"><div class="flow across wrap">'+scope+btn('answered',answers?'К вопросам':'Мои ответы','soft')+'</div>'+decisionList()+'</div>'
  const nf=Object.entries(filter).filter(([k,v])=>k==='tags'?!!v:['sort','due'].includes(k)?v>0:v>=0).length
  return top+nav+`<div class="taskbody">${db.saved.length||filter.focus||priorityView?'<div class="choices shortcuts">'+(filter.focus?btn('clear','Мой день ×','soft'):'')+(priorityView?btn('priorityView','По приоритету ×','soft'):'')+db.saved.map((p,j)=>btn('saved:'+j,icon('star')+esc(p.name),'micro')).join('')+'</div>':''}<div class="tools"><label class="find">${icon('search')}<input type="search" id="find" aria-label="Найти задачу" value="${esc(query)}" placeholder="Поиск по задачам"></label>
  ${btn('filter',icon('filter')+'Фильтр'+(nf?' · '+nf:''),'soft'+(nf?' active':''))+btn('fields',icon('menu')+'Поля','soft','Отображение полей')+square('layout',boardView?'menu':'card',boardView?'Список':'Доска')+square('pmMore','more','Сохранённые виды, таймер и другие действия')}</div>
- <div class="flow across wrap miniTools">${scope}<div class="flow">${btn('quick',icon('plus')+'Быстро добавить','micro')+btn('bulk',bulk?'Отмена':'Выбрать','micro')}</div></div>
- ${quick?quickBox():''}<div class="results">${taskList()}</div></div>`
+ <div class="flow across wrap miniTools">${scope}<div class="flow">${btn('bulk',bulk?'Отмена':'Выбрать','micro')}</div></div>
+ ${quickBox()}<div class="results">${taskList()}</div></div>`
 }
 const quickBox=()=>`<form id="quick"><div class="flow"><input class="inp" name="title" placeholder="Что нужно сделать?" aria-label="Новая задача" required maxlength="120"><button class="action" type="submit">Добавить</button></div><div class="pair2">${select('p','Проект',db.projects,page>=10?page-10:0)+select('board','Доска',boards,0)+select('col','Колонка',columns,0)}</div></form>`
 function taskList(){
@@ -1105,7 +1300,7 @@ function taskCommit(){
  })
 }
 const stage=i=>i===2?1:i===3?2:[4,6,7].includes(i)?3:0
-function clearFilters(){query='';filter={};selected.clear();bulk=false;quick=false}
+function clearFilters(){query='';filter={};selected.clear();bulk=false}
 function massForm(ids,attr=''){
  if(!ids.length)return message('Сначала выберите задачи')
  const a=ids.length===1?getTask(ids[0]):null
@@ -1189,10 +1384,8 @@ function calendarPage(){
  else if(m.view==='year')part='<div class="yeargrid">'+mnames.map((label,j)=>{const a=shift(d,j-month(d));return '<div>'+btn('month:'+a,label,'monthname')+'<div class="mgrid">'+wd.map(s=>tag(s)).join('')+grid(a).map(i=>month(i)!==j?'<span></span>':btn('day:'+i,day(i),d===i?'chosen':at(i).length?'hasEvents':'',date(i))).join('')+'</div></div>'}).join('')+'</div>'
  else if(m.view==='agenda'||tiny)part=(tiny?'<div class="weekdays">'+Array.from({length:7},(_,i)=>dayHead(weekStart(d)+i)).join('')+'</div>':'')+agenda(days)
  else part=timegrid(days)
- return `<div class="datestrip"><h1>${m.view==='year'?year(d):head}</h1><div class="flow wrap">${btn('todayCal','Сегодня','soft')}<div class="flow arrows">${square('turn:-1','prev','Назад')+square('turn:1','next','Вперёд')}</div>${btn('views',views[m.view]+icon('down'),'soft')+square('calView','filter','Отображение')+square('calMore','more','Действия календаря')}</div></div>
- <div class="caltools flow wrap">${btn('search',icon('search')+'<span>Поиск<span class="desktopOnly"> и быстрое добавление</span></span><kbd>/</kbd>','searchcal')+btn('findTime',icon('time')+'Найти время','soft')+square('analytics','bars','Аналитика недели')}</div>
- ${db.calendar.stats?weekStats():''}${part}
- <div class="flow wrap bottomcal">${btn('fullDay',db.calendar.allHours?'Только рабочие часы':'Все 24 часа','micro')+btn('keys','Сочетания клавиш','micro')}</div>`
+ return `${calendarToolbar(head,d)}${part}
+ <div class="flow wrap bottomcal">${btn('fullDay',db.calendar.allHours?'Только рабочие часы':'Все 24 часа','micro')+btn('calMore','Все инструменты','micro')+btn('keys','Сочетания клавиш','micro')}</div>`
 }
 function weekStats(){
  const items=Array.from({length:7},(_,i)=>at(weekStart(m.d)+i)).flat()
@@ -1355,7 +1548,7 @@ function act(key){
  const [k,v,h]=key.split(':'),i=+v,x=getTask(i),ev=getEv(i)
  const selectPage=n=>{page=n;answers=false;clearFilters();closeSheet();if(cal)go('tasks');else paint()}
  const decision=db.decisions.find(y=>y.id===i)
- if(extraActions(k,v,h,i,x,ev))return
+ if(frameAction(k,i)||extraActions(k,v,h,i,x,ev))return
  switch(k){
  case 'close':return leave()
  case 'keep':byId('discard')?.remove();return
@@ -1371,7 +1564,7 @@ function act(key){
  case 'big':db.big=!db.big;break
  case 'apps':case 'hub':return areas()
  case 'home':return modal('Мой день',tag(long[w(0)]+', '+date(0))+'<h2>Сегодня в календаре</h2>'+at(0).map(a=>row('event:'+a.id+':0','cal',esc(a.title),a.t)).join('')+'<h2>Мои задачи</h2>'+tabTasks(0).filter(a=>a.d===0).map(a=>row('task:'+a.id,'todo',esc(a.title),a.t)).join('')+row('page:3','flag','Мои согласования',approvals().filter(a=>!a.answer).length))
- case 'workspace':return profile()
+ case 'workspace':return workspace()
  case 'space':db.space=i;db.scope=false;db.hide=[];page=0;clearFilters();break
  case 'scope':db.scope=!db.scope;selected.clear();break
  case 'keys':return keyboardMenu()
@@ -1384,7 +1577,7 @@ function act(key){
  case 'layout':priorityView=false;boardView=!boardView;selected.clear();break
  case 'newTask':return newTask(cal?m.d:filter.due===2?1:filter.due===4?null:0)
  case 'addIn':return boardView?newTask(0,i):newTask([0,0,1,2,null][i])
- case 'quick':quick=!quick;paint();q(root,'#quick input')?.focus();return
+
  case 'task':case 'comments':case 'time':case 'sub':return taskEditor(x,k)
  case 'actions':return taskMenu(x)
  case 'taskCommit':return taskCommit()
@@ -1459,7 +1652,7 @@ function act(key){
  case 'views':return modal('Режим просмотра',Object.entries(views).map(([z,l])=>row('view:'+z,'cal',l,m.view===z?icon('check'):'')).join(''))
  case 'view':m.view=v;q(root,'.paper').scrollTop=0;if(v==='week'&&w(m.d)>4)db.calendar.weekend=true;break
  case 'turn':q(root,'.paper').scrollTop=0;setDay(m.view==='year'?shift(m.d,i*12):m.view==='month'?shift(m.d,i):m.d+i*(m.view==='day'?1:m.view==='four'?4:7));break
- case 'calView':return modal('Отображение календаря',Object.entries(viewFlags).map(([z,l])=>check(z,l,db.calendar[z])).join(''),submit('viewSave','Применить'))
+ case 'calView':return modal('Отображение календаря',row('analytics','bars','Аналитика недели')+Object.entries(viewFlags).map(([z,l])=>check(z,l,db.calendar[z])).join(''),submit('viewSave','Применить'))
  case 'viewSave':for(const n in viewFlags)db.calendar[n]=checked(n);if(m.view==='week'&&!db.calendar.weekend&&w(m.d)>4)setDay(weekStart(m.d));break
  case 'fullDay':db.calendar.allHours=!db.calendar.allHours;break
  case 'analytics':return modal('Аналитика недели',weekStats()+db.cals.map((p,j)=>{let n=0;for(let i=0;i<7;i++)n+=at(weekStart(m.d)+i).filter(e=>e.p===j).length;return '<div class="flow">'+dot(db.hues[j])+esc(p)+' · '+n+'</div>'}).join('')+row('toggleStats','bars','Показывать над календарём',db.calendar.stats?'Вкл':'Выкл'))
@@ -1514,6 +1707,7 @@ document.addEventListener('input',e=>{
  if(panel.contains(t)){
  syncInputFormats()
  if(['event','task'].includes(modalKind))dirty=true
+ if(modalKind==='palette')paletteItems()
  if(modalKind==='search')hits()
  if(modalKind==='findtime')slots()
  if(modalKind==='event')checkEvent()
@@ -1521,6 +1715,7 @@ document.addEventListener('input',e=>{
 })
 document.addEventListener('change',e=>{
  const t=e.target,{pick,done:id,c}=t.dataset
+ if(['birthdays','holidays'].includes(t.name)&&!t.closest('#panel .stack')){db.calendar[t.name]=t.checked;save();paint();return}
  if(c!=null||t.name==='pm'){
  if(c!=null)db.hide=db.cals.map((_,j)=>j).filter(j=>j===+c?!t.checked:db.hide.includes(j))
  else db.calendar.pm=t.checked
@@ -1553,6 +1748,7 @@ document.addEventListener('keydown',e=>{
  if(e.altKey||!after)return
  if(sheet.open){
  if(e.key==='Enter'){
+ if(modalKind==='palette'){e.preventDefault();E('#cmdItems button')?.click();return}
  let k=({search:'parse',todos:'todoAdd',task:'partAdd'})[modalKind]
  if(e.ctrlKey||e.metaKey)k=q(panel,'.modalfoot .action')?.dataset.a
  else if(!['search','idea','part'].includes(e.target.name))return
@@ -1565,7 +1761,7 @@ document.addEventListener('keydown',e=>{
  list[Math.max(0,Math.min(list.length-1,i+(e.key==='j'?1:-1)))]?.focus();return
  }
  const k=({'/':'search','?':'keys',f:'fold',n:cal?'newEvent':'newTask',t:cal?'todayCal':'today'})[e.key.toLowerCase()]
- if(k){e.preventDefault();if(!cal&&k==='search'){if(!E('#find'))act('page:0');E('#find')?.focus()}else act(k)}
+ if(k){e.preventDefault();act(!cal&&k==='search'?'palette':k)}
 })
 document.addEventListener('dragstart',e=>{
  const b=e.target.closest('[draggable=true]')
@@ -1608,33 +1804,16 @@ Object.assign(glyphs,{
  expand:'<path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>',
  gear:'<circle cx="12" cy="12" r="4"/><path d="M10 2h4l1 3 3-1 3 3-1 3 2 1v3l-3 1 1 3-3 3-3-1-1 2h-3l-1-3-3 1-3-3 1-3-2-1v-3l3-1-1-3 3-3 3 1Z"/>'
 })
+const frames={"calendar":{"frame":"<div class=\"app-frame shell\"><aside class=\"shell-sidebar side\"><div class=\"brandLine\"><a class=\"shell-sidebar__brand es-logo\" href=\"#calendar\">@@mark@@<span class=\"shell-sidebar__name\"><span class=\"shell-sidebar__brandname\">Суть</span><span class=\"shell-sidebar__x\">✕</span><span class=\"shell-sidebar__module\">Календарь</span></span></a>@@fold@@</div><div class=\"shell-sidebar__scroll\"><div class=\"shell-action\"><div class=\"cal-create\">@@compose@@</div>@@search@@</div>@@miniCal@@<div class=\"shell-nav-label flow across\"><span>Мои календари</span>@@addМоикалендари@@</div>@@calListMine@@<div class=\"shell-nav-label flow across\"><span>Доступные мне</span>@@addДоступныемне@@</div>@@calListOther@@<div class=\"shell-nav-label flow across\"><span>Люди</span>@@addЛюди@@</div>@@calListPeople@@<div class=\"shell-nav-label flow across\"><span>Другие</span>@@addДругие@@</div>@@almanacList@@<div class=\"shell-nav-label flow across\"><span>Дела</span>@@addДела@@</div>@@todoList@@<div class=\"shell-nav-label flow across\"><span>Ещё</span>@@addЕщё@@</div><nav class=\"shell-nav group\">@@navПереговорки@@@@navУведомления календаря@@@@navИмпорт / экспорт (ICS)@@@@navПодписка (iCal)@@@@navПоказать тур заново@@</nav></div><div class=\"shell-ws\">@@workspace@@</div></aside>@@content@@<nav class=\"shell-apprail rail\"><div class=\"shell-apprail__profile\">@@profile@@</div><div class=\"shell-apprail__bell\">@@bell@@</div><div class=\"shell-apprail__timer\">@@timer@@</div><div class=\"shell-apprail__div\"></div>@@railГлавная@@@@railЗадачи@@@@railКалендарь@@@@railВидео@@@@railCRM@@@@railБаза знаний@@<span class=\"shell-apprail__spacer\"></span><div class=\"shell-apprail__div\"></div>@@railКомпания@@@@railПомощь@@@@railНастройки@@</nav></div>","left":"<aside class=\"shell-sidebar side\"><div class=\"brandLine\"><a class=\"shell-sidebar__brand es-logo\" href=\"#calendar\">@@mark@@<span class=\"shell-sidebar__name\"><span class=\"shell-sidebar__brandname\">Суть</span><span class=\"shell-sidebar__x\">✕</span><span class=\"shell-sidebar__module\">Календарь</span></span></a>@@fold@@</div><div class=\"shell-sidebar__scroll\"><div class=\"shell-action\"><div class=\"cal-create\">@@compose@@</div>@@search@@</div>@@miniCal@@<div class=\"shell-nav-label flow across\"><span>Мои календари</span>@@addМоикалендари@@</div>@@calListMine@@<div class=\"shell-nav-label flow across\"><span>Доступные мне</span>@@addДоступныемне@@</div>@@calListOther@@<div class=\"shell-nav-label flow across\"><span>Люди</span>@@addЛюди@@</div>@@calListPeople@@<div class=\"shell-nav-label flow across\"><span>Другие</span>@@addДругие@@</div>@@almanacList@@<div class=\"shell-nav-label flow across\"><span>Дела</span>@@addДела@@</div>@@todoList@@<div class=\"shell-nav-label flow across\"><span>Ещё</span>@@addЕщё@@</div><nav class=\"shell-nav group\">@@navПереговорки@@@@navУведомления календаря@@@@navИмпорт / экспорт (ICS)@@@@navПодписка (iCal)@@@@navПоказать тур заново@@</nav></div><div class=\"shell-ws\">@@workspace@@</div></aside>","create":"Создать","search":"Поиск событий, людей · быстро добавить…","nav":["День","Неделя","Месяц","Список","Ещё"],"toolbar":"<div class=\"cal-toolbar\"><div class=\"cal-toolbar__left\">@@todayBtn@@<div class=\"cal-nav\">@@prevBtn@@@@nextBtn@@</div><h1 class=\"cal-period\">@@period@@</h1>@@staleMark@@@@loadMeter@@</div><div class=\"cal-toolbar__right\">@@searchBtn@@<fieldset class=\"segmented\">@@viewday@@@@view4day@@@@viewweek@@@@viewmonth@@@@viewagenda@@@@viewyear@@</fieldset>@@viewOptsWrap@@@@slotsBtn@@@@helpBtn@@</div></div>"},"tasks":{"frame":"<div class=\"app-frame shell\"><aside class=\"shell-sidebar side\"><div class=\"brandLine\"><a class=\"shell-sidebar__brand es-logo\" href=\"#tasks\">@@mark@@<span class=\"shell-sidebar__name\"><span class=\"shell-sidebar__brandname\">Суть</span><span class=\"shell-sidebar__x\">✕</span><span class=\"shell-sidebar__module\">Задачи</span></span></a>@@fold@@</div><div class=\"shell-sidebar__scroll\"><div class=\"shell-action\">@@compose@@@@search@@</div><nav class=\"shell-nav group\">@@navГлавная@@@@navМой день@@@@navВсе задачи@@@@navМои задачи@@@@navМои решения@@</nav><div class=\"shell-nav-label flow across\"><span>Проекты</span>@@addПроекты@@</div><nav class=\"shell-nav group\">@@navВсе проекты@@</nav><div class=\"shell-tree projectTree\">@@projects@@</div><div class=\"shell-nav-label flow across\"><span>Обзор</span>@@addОбзор@@</div><nav class=\"shell-nav group\">@@navАналитика@@@@navСтендап@@</nav><div class=\"shell-nav-label flow across\"><span>Ещё</span>@@addЕщё@@</div><nav class=\"shell-nav group\">@@navКоманда@@@@navНастройки@@</nav></div><div class=\"shell-ws\">@@workspace@@</div></aside>@@content@@<nav class=\"shell-apprail rail\"><div class=\"shell-apprail__profile\">@@profile@@</div><div class=\"shell-apprail__bell\">@@bell@@</div><div class=\"shell-apprail__timer\">@@timer@@</div><div class=\"shell-apprail__div\"></div>@@railГлавная@@@@railЗадачи@@@@railКалендарь@@@@railВидео@@@@railCRM@@@@railБаза знаний@@<span class=\"shell-apprail__spacer\"></span><div class=\"shell-apprail__div\"></div>@@railКомпания@@@@railПомощь@@@@railНастройки@@</nav></div>","left":"<aside class=\"shell-sidebar side\"><div class=\"brandLine\"><a class=\"shell-sidebar__brand es-logo\" href=\"#tasks\">@@mark@@<span class=\"shell-sidebar__name\"><span class=\"shell-sidebar__brandname\">Суть</span><span class=\"shell-sidebar__x\">✕</span><span class=\"shell-sidebar__module\">Задачи</span></span></a>@@fold@@</div><div class=\"shell-sidebar__scroll\"><div class=\"shell-action\">@@compose@@@@search@@</div><nav class=\"shell-nav group\">@@navГлавная@@@@navМой день@@@@navВсе задачи@@@@navМои задачи@@@@navМои решения@@</nav><div class=\"shell-nav-label flow across\"><span>Проекты</span>@@addПроекты@@</div><nav class=\"shell-nav group\">@@navВсе проекты@@</nav><div class=\"shell-tree projectTree\">@@projects@@</div><div class=\"shell-nav-label flow across\"><span>Обзор</span>@@addОбзор@@</div><nav class=\"shell-nav group\">@@navАналитика@@@@navСтендап@@</nav><div class=\"shell-nav-label flow across\"><span>Ещё</span>@@addЕщё@@</div><nav class=\"shell-nav group\">@@navКоманда@@@@navНастройки@@</nav></div><div class=\"shell-ws\">@@workspace@@</div></aside>","create":"Новая задача","search":"Поиск задач, проектов...","nav":["Главная","Мой день","Все проекты","Мои задачи","Ещё"],"tabs":"<nav class=\"tabs tabstrip\">@@tab0@@@@tab1@@@@tab2@@@@tab3@@</nav>","columns":["number","status","priority","assignee","labels","date","overdue","project","board","column","workspace"]}}
 const modules=[['home','home','Главная'],['tasks','todo','Задачи'],['mail','mail','Почта','mailing/mailboxes'],['calendar','cal','Календарь'],['video','video','Видео','video'],['vision','eye','Видеонаблюдение','vision'],['staff','brief','Команда','staff'],['catering','food','Общепит','catering'],['crm','team','CRM','crm/contacts'],['kb','book','База знаний','kb/spaces'],['finance','money','Деньги','finance']]
 const linkApp=([k,g,l,path],full=false)=>path?'<a class="'+(full?'navrow':'square')+'" title="'+l+' · открыть в рабочем кабинете" aria-label="'+l+' · открыть в рабочем кабинете" href="https://the-essence.ai/'+path+'" rel="noopener noreferrer" target="_blank">'+icon(g)+(full?l+'<span class="count">↗</span>':'')+'</a>':full?row(k,g,l):square(k,g,l)
-function rail(){
- return '<nav class="rail" aria-label="Приложения">'+square('hub','grid','Приложения')+'<div class="railApps">'+modules.map(a=>linkApp(a)).join('')+'</div><div class="railBottom">'+square('alerts','bell','Уведомления')+square('timer','time','Таймер')+theme()+btn('workspace','Я','avatar','Профиль и настройки','title="Профиль и настройки"')+'</div></nav>'
-}
-function areas(){modal('Приложения','<div class="appGrid">'+modules.map(a=>linkApp(a,true)).join('')+'</div>'+tag('↗ Откроется рабочий кабинет в новой вкладке')+row('workspace','gear','Профиль и настройки')+row('alerts','bell','Уведомления')+row('timer','time','Учёт времени')+row('theme','moon','Сменить тему'))}
+function areas(){modal('Приложения','<div class="appGrid">'+modules.map(a=>linkApp(a,true)).join('')+'</div>'+tag('↗ Откроется рабочий кабинет в новой вкладке')+row('workspace','gear','Профиль и настройки')+row('alerts','bell','Уведомления')+row('timer','time','Учёт времени')+row('profile','user','Профиль'))}
 const group=items=>'<div class="group">'+items+'</div>'
 const head=(l,k,t)=>'<div class="flow across">'+tag(l)+(k?square(k,'plus',t):'')+'</div>'
-function mobileNav(){
- const items=cal?[['view:day','cal','День'],['view:week','card','Неделя'],['view:month','grid','Месяц'],['view:agenda','menu','Список'],['calMore','more','Ещё']]:[['page:0','todo','Задачи'],['page:3','flag','Решения'],['projects','folder','Проекты'],['timer','time','Таймер'],['pmMore','more','Ещё']]
- return '<nav class="mobileNav" aria-label="Разделы">'+items.map(([a,g,t])=>btn(a,icon(g)+t,a===(cal?'view:'+m.view:'page:'+page)?'on':'')).join('')+'</nav>'
-}
-function switchApp(){
- return '<div class="moduleSwitch">'+btn('calendar',icon('cal')+'Календарь',cal?'active':'')+btn('tasks',icon('todo')+'Задачи',!cal?'active':'')+'</div>'
-}
-function profile(){
- modal('Профиль и настройки',tag('Пространства')+names.map((p,j)=>row('space:'+j,'grid',p,j===db.space?icon('check'):'')).join('')+row('scope','todo','Задачи всех пространств',db.scope?'Вкл':'Выкл')+group(row('theme','moon','Тёмная тема',db.mode==='dark'?'Вкл':'Выкл')+row('big','menu','Крупный текст',db.big?'Вкл':'Выкл')+row('alerts','bell','Уведомления')+row('keys','key','Горячие клавиши')+row('reset','bin','Сбросить данные вкладки'))+tag('Локальные данные этой вкладки. Изменения не попадут в рабочий кабинет.'))
-}
 function keyboardMenu(){modal('Горячие клавиши',Object.entries({'/':'Поиск','N':'Создать','F':'Свернуть меню','J / K':'Следующая или предыдущая задача','Esc':'Закрыть окно','T':'Сегодня','?':'Подсказки'}).map(([z,l])=>'<div class="flow across">'+l+'<kbd>'+z+'</kbd></div>').join('')+row('hotkeys','key','Одноклавишные команды',db.noKeys?'Выкл':'Вкл'))}
-function taskSide(){
- return group(row('home','home','Главная')+row('today','sun','Мой день')+row('page:4','inbox','Все задачи','',page===4)+row('page:0','todo','Мои задачи','',page<3)+row('page:3','flag','Решения',approvals().filter(a=>!a.answer).length,page===3)+row('page:5','star','Избранное','',page===5))+
- '<div class="projectTree">'+head('Проекты','newProject','Создать проект')+projectRows()+row('projects','folder','Все проекты')+'</div>'+
- group(db.saved.map((p,i)=>row('saved:'+i,'filter',esc(p.name))).join('')+row('insight','bars','Аналитика')+row('standup','chat','Стендап')+row('pmMore','more','Ещё'))
-}
 function projectRows(full=false){
  const list=key=>db.projects.map((p,i)=>String(db.groupBy[i]??-1)===String(key)?'<div class="flow projectItem" data-project="'+i+'">'+row('page:'+(10+i),'',dot(i%8)+esc(p),'',page===10+i)+square('project:'+i,'more','Действия · '+p)+'</div>':'').join('')
- return (full||db.projects.length>5?inp('projectQuery','Поиск проекта','','search'):'')+db.folders.map((n,j)=>details(esc(n),list(j)||tag('Папка пуста'),true)).join('')+list(-1)
+ return (full||db.projects.length>5?'<label class="treeFilter">'+icon('search')+'<input type="search" name="projectQuery" aria-label="Поиск проекта" placeholder="Поиск проекта…"></label>':'')+db.folders.map((n,j)=>details(esc(n),list(j)||tag('Папка пуста'),true)).join('')+list(-1)
 }
 function projectsPage(){modal('Все проекты','<div class="projectTree">'+projectRows(true)+'</div>',btn('folder','Папка','soft')+btn('newProject',icon('plus')+'Проект','action'))}
 function project(i){
@@ -1646,17 +1825,11 @@ function daily(){
  modal('Мой день',tag(long[w(0)]+', '+date(0))+a.map(x=>check('day'+x.id,x.title,x.focus??x.d===0)).join('')+tag('Отметьте задачи, которые хотите видеть в плане на сегодня.'),submit('focusDay','Показать план'))
 }
 function pmMore(){
- modal('Инструменты задач',group(row('priorityView','flag','По приоритету',priorityView?'Вкл':'Выкл')+row('fields','filter','Отображение полей')+row('savedViews','star','Мои виды',db.saved.length)+row('recent','time','Недавнее')+row('templates','sign','Шаблоны задач')+row('timer','time','Таймер и помодоро')+row('insight','bars','Загрузка команды')+row('standup','chat','Стендап')+row('projects','folder','Все проекты')+row('team','team','Команда и доступ')+row('trash','bin','Корзина',db.tasks.filter(x=>x.removed).length)+row('workspace','gear','Настройки')+row('keys','key','Горячие клавиши')))
+ modal('Инструменты задач',group(row('priorityView','flag','По приоритету',priorityView?'Вкл':'Выкл')+row('fields','filter','Отображение полей')+row('savedViews','star','Мои виды',db.saved.length)+row('recent','time','Недавнее')+row('templates','sign','Шаблоны задач')+row('timer','time','Таймер и помодоро')+row('insight','bars','Загрузка команды')+row('standup','chat','Стендап')+row('projects','folder','Все проекты')+row('team','team','Команда и доступ')+row('trash','bin','Корзина',db.tasks.filter(x=>x.removed).length)+row('settings','gear','Настройки')+row('keys','key','Горячие клавиши')))
 }
 function calMore(){
- modal('Календарь',group(row('calView','filter','Отображение')+row('analytics','bars','Аналитика недели')+row('rooms','home','Переговорные и оборудование')+row('people','team','Люди и доступ')+row('cals','cal','Календари и подписки')+row('invites','mail','Приглашения')+row('todos','todo','Мои дела')+row('alerts','bell','Уведомления')+row('ics','sign','Импорт и экспорт ICS')+row('print','menu','Печать')+row('keys','key','Горячие клавиши')+row('workspace','gear','Настройки')))
+ modal('Календарь',group(row('calView','filter','Отображение')+row('analytics','bars','Аналитика недели')+row('rooms','home','Переговорные и оборудование')+row('people','team','Люди и доступ')+row('cals','cal','Календари и подписки')+row('invites','mail','Приглашения')+row('todos','todo','Мои дела')+row('alerts','bell','Уведомления')+row('ics','sign','Импорт и экспорт ICS')+row('print','menu','Печать')+row('keys','key','Горячие клавиши')+row('settings','gear','Настройки')))
 }
-function calendarSide(){
- return mini(m.mini)+'<div class="cals">'+head('Мои календари','newCal','Добавить календарь')+db.cals.map((v,i)=>'<div class="flow across calItem"><label class="calcheck c'+db.hues[i]+'">'+chk('data-c="'+i+'"',v,!db.hide.includes(i))+esc(v)+'</label>'+square('editCal:'+i,'more','Настройки · '+v)+'</div>').join('')+check('pm','Сроки задач',db.calendar.pm)+'</div>'+
- group(row('invites','mail','Приглашения',db.events.filter(a=>own(a)&&a.invite&&!a.rsvp).length||'')+row('people','team','Люди и доступ',db.accessIn.length||'')+row('cals','cal','Другие календари')+row('todos','todo','Дела',db.todos.filter(x=>!x.done).length)+row('rooms','home','Переговорные')+row('calMore','more','Ещё'))
-}
-
-
 function previewEvent(a,d){
  eventDraft={...copy(a),occurrence:d}
  const where=a.room?db.resources[a.room]:a.place
@@ -1824,6 +1997,97 @@ function taskExtra(k,v,h,i,x){
  case 'decisionNone':case 'rework':{
  const o=db.decisions.find(y=>y.id===i)
  change('Решение сохранено',()=>{o.answer=k==='rework'?'Вернуть на доработку':'Ни один вариант';const task=getTask(o.task);task.history.unshift('Решение · '+o.answer);if(k==='rework'){task.status=2;task.col=1}});break}
+ default:return false
+ }
+ return true
+}
+
+
+
+const fill=(template,content)=>template.replace(/@@([^@]+)@@/g,(_,name)=>{
+ if(!Object.hasOwn(content,name))throw Error('Не назначен элемент '+name)
+ return content[name]
+})
+const layout=()=>cal?frames.calendar:frames.tasks
+const appButton=(k,ic,l)=>btn(k,icon(ic),'square shell-apprail__item',l,'title="'+esc(l)+'"')
+function frameSlots(){
+ const f=layout(),account=names[db.space]
+ const slots={
+ mark:'<img class="shell-sidebar__mark" src="data:image/svg+xml;base64,PCEtLSDQodGD0YLRjCDigJQgQ29tcGFjdCBTZWFsIC0tPgo8c3ZnIHZpZXdCb3g9IjE1IDE1IDk3MCA5NzAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGRlZnM+CiAgICA8IS0tIDMgUklORyBHUkFESUVOVFMgLS0+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdPLWMiIGN4PSI0NyUiIGN5PSIzMyUiIHI9IjYwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNGMEQwQjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIzMCUiIHN0b3AtY29sb3I9IiNEREIwODgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI2MCUiIHN0b3AtY29sb3I9IiNDODk0NkMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjOTA2ODQ4Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnTS1jIiBjeD0iNDclIiBjeT0iMzYlIiByPSI1NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRTBDMEEwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjQzhBMDc4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzkwNzA1OCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ0ktYyIgY3g9IjQ3JSIgY3k9IjM4JSIgcj0iNTIlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0U4QzhBOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjQ1JSIgc3RvcC1jb2xvcj0iI0M4QTA3OCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM5MDcwNTgiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CgogIDwvZGVmcz4KCiAgPCEtLSDilZDilZDilZAgMyBSSU5HUyDilZDilZDilZAgLS0+CiAgPGNpcmNsZSBjeD0iNTAwIiBjeT0iNTAwIiByPSI0NzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnTy1jKSIgc3Ryb2tlLXdpZHRoPSIzMCIgb3BhY2l0eT0iLjkyIi8+CiAgPGNpcmNsZSBjeD0iNTAwIiBjeT0iNTAwIiByPSI0MzcuMzEyIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ00tYykiIHN0cm9rZS13aWR0aD0iMyIgb3BhY2l0eT0iLjQ1Ii8+CiAgPGNpcmNsZSBjeD0iNTAwIiBjeT0iNTAwIiByPSI0MTguMTI0IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ0ktYykiIHN0cm9rZS13aWR0aD0iMyIgb3BhY2l0eT0iLjQ4Ii8+CgogIDwhLS0g4pWQ4pWQ4pWQIEVZRSDigJQgcHVyZSDPhi1jYXNjYWRlLCA1IHN0ZXBzIOKVkOKVkOKVkCAtLT4KCiAgPCEtLSBJUklTIOKAlCBmbHVzaCB3aXRoIGlubmVyIHJpbmcgLS0+CiAgPGNpcmNsZSBjeD0iNTAwIiBjeT0iNTAwIiByPSIzOTIuMTI0IgogICAgICAgICAgZmlsbD0iIzE4MTAwQSIgc3Ryb2tlPSIjRTBBODk4IiBzdHJva2Utd2lkdGg9IjUyIiBvcGFjaXR5PSIuNzUiLz4KCiAgPCEtLSBTQ0xFUkEg4oCUIDM5Mi4xMjQgLyDPhiA9IDI0Mi4zNCAtLT4KICA8Y2lyY2xlIGN4PSI1MDAiIGN5PSI1MDAiIHI9IjI0Mi4zNCIgZmlsbD0iI0Y1RENDMCIgb3BhY2l0eT0iLjk2Ii8+CgogIDwhLS0gUFVQSUwg4oCUIDI0Mi4zNCAvIM+GID0gMTQ5Ljc3IC0tPgogIDxjaXJjbGUgY3g9IjUwMCIgY3k9IjUwMCIgcj0iMTQ5Ljc3IiBmaWxsPSIjMTAwQTA2IiBvcGFjaXR5PSIuOTkiLz4KCiAgPCEtLSBXYXJtIGhhbG8gwrcgcj05Mi41NiAtLT4KICA8Y2lyY2xlIGN4PSI0MTcuNiIgY3k9IjQxNy42IiByPSI5Mi41NiIgZmlsbD0iI0ZGRTBDMCIgb3BhY2l0eT0iLjMiLz4KCiAgPCEtLSBXaGl0ZSBzcGFyayDCtyByPTQ0Ljg5IC0tPgogIDxjaXJjbGUgY3g9IjQyMi43IiBjeT0iNDIyLjciIHI9IjQ0Ljg5IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNiIvPgo8L3N2Zz4K" alt="">',
+ fold:cal?'':square('fold','menu','Свернуть панель'),
+ compose:btn(cal?'create':'newTask',icon('plus')+f.create+(cal?icon('down'):''),'action shell-compose'),
+ search:btn(cal?'search':'palette',icon('search'),'square shell-search-btn',f.search,'title="'+esc(f.search)+'"'),
+ workspace:btn('workspace','<span class="shell-ws__logo">'+account[0]+'</span><span class="wsInfo">'+account+'<small>'+(cal?'Календарь пространства':'Рабочее пространство')+'</small></span>'+icon('down'),'shell-ws__current','Сменить пространство · '+account),
+ profile:btn('profile','<span class="shell-avatar">АС</span>','shell-apprail__item shell-apprail__item--profile','Профиль','title="Александра · Профиль"'),
+ bell:appButton('alerts','bell','Уведомления').replace('square',db.accessIn.length||db.events.some(a=>own(a)&&a.invite&&!a.rsvp)?'square pending':'square'),timer:db.timer?appButton('timer','time','Таймер'):'',
+ 'railКомпания':appButton('company','brief','Компания'),'railПомощь':appButton('help','help','Помощь'),'railНастройки':appButton('settings','gear','Настройки'),
+ 'addЕщё':'','addОбзор':'','addДругие':'','addДоступныемне':''
+ }
+ for(const entry of modules)slots['rail'+entry[2]]=entry[3]?linkApp(entry).replace('class="square"','class="square shell-apprail__item"'):appButton(...entry)
+ const mapping=cal?{'Переговорки':['rooms','home'],'Уведомления календаря':['alerts','bell'],'Импорт / экспорт (ICS)':['ics','sign'],'Подписка (iCal)':['feed','link'],'Показать тур заново':['tour','help']}:
+ {'Главная':['home','home'],'Мой день':['today','sun'],'Все задачи':['page:4','inbox'],'Мои задачи':['page:0','todo'],'Мои решения':['page:3','flag'],'Все проекты':['projects','folder'],'Аналитика':['insight','bars'],'Стендап':['standup','chat'],'Команда':['team','team'],'Настройки':['settings','gear']}
+ for(const [name,[k,g]] of Object.entries(mapping))slots['nav'+name]=row(k,g,name,k==='page:3'?approvals().filter(y=>!y.answer).length:'',k==='page:'+(page<3?0:page))
+ if(cal){
+ Object.assign(slots,{miniCal:mini(m.mini),addМоикалендари:square('newCal','plus','Новый календарь'),addЛюди:square('people','plus','Запросить доступ к занятости'),addДела:square('todos','plus','Новое дело'),
+ calListMine:db.cals.map((v,i)=>'<div class="flow across calItem"><label class="calcheck c'+db.hues[i]+'">'+chk('data-c="'+i+'"',v,!db.hide.includes(i))+esc(v)+'</label>'+square('editCal:'+i,'more','Настройки · '+v)+'</div>').join('')+check('pm','Сроки задач',db.calendar.pm),
+ calListOther:row('cals','cal','Все календари')+row('invites','mail','Приглашения',db.events.filter(a=>own(a)&&a.invite&&!a.rsvp).length||''),
+ calListPeople:db.grant.map(j=>row('person:'+j,'user',people[j])).join('')+row('people','team','Доступ к занятости',db.accessIn.length||''),
+ almanacList:check('holidays','Праздники РФ',db.calendar.holidays)+check('birthdays','Дни рождения',db.calendar.birthdays)+row('external','link','Внешние календари'),
+ todoList:db.todos.map((a,j)=>'<div class="flow across calItem">'+check('todo'+j,a.title,a.done)+square('editTodo:'+j,'pencil','Изменить дело')+'</div>').join('')})
+ }else{
+ slots.addПроекты='<span class="flow">'+square('folder','folder','Создать папку')+square('newProject','plus','Создать проект')+'</span>'
+ slots.projects=projectRows(true)+row('page:5','star','Избранное','',page===5)
+ }
+ return slots
+}
+function side(){return fill(layout().left,frameSlots())}
+function mobileNav(){
+ const items=cal?[['view:day','cal'],['view:week','card'],['view:month','grid'],['view:agenda','menu'],['drawer','more']]:[['home','home'],['today','sun'],['projects','folder'],['page:0','todo'],['drawer','more']]
+ return '<nav class="mobileNav" aria-label="Основная навигация">'+items.map(([a,g],i)=>btn(a,icon(g)+layout().nav[i],a===(cal?'view:'+m.view:'page:'+page)?'on':'')).join('')+'</nav>'
+}
+function mobileHead(){
+ return '<div class="mobilebar">'+square('drawer','menu',collapse?'Развернуть панель':'Меню')+'<strong>'+(cal?'Календарь':'Мои задачи')+'</strong>'+square(cal?'search':'palette','search','Поиск')+square(cal?'create':'newTask','plus','Создать')+square('hub','grid','Модули')+btn('profile','АС','mobileAccount','Профиль')+'</div>'
+}
+function calendarToolbar(head,d){
+ const slots={period:m.view==='year'?year(d):head,todayBtn:btn('todayCal','Сегодня','soft'),prevBtn:square('turn:-1','prev','Назад'),nextBtn:square('turn:1','next','Вперёд'),staleMark:'',loadMeter:db.calendar.stats?weekStats():'',
+ searchBtn:square('search','search','Поиск и быстрое добавление'),viewOptsWrap:square('calView','filter','Настройки вида'),slotsBtn:btn('findTime',icon('time')+'<span>Найти время</span>','soft','Найти время','title="Найти время"'),helpBtn:square('keys','key','Горячие клавиши')}
+ for(const [k,l] of Object.entries(views))slots['view'+(k==='four'?'4day':k)]=btn('view:'+k,l,m.view===k?'chosen':'',l,'aria-pressed="'+(m.view===k)+'"')
+ return fill(frames.calendar.toolbar,slots)+
+ '<div class="smallViews">'+btn('views',views[m.view]+icon('down'),'soft')+btn('findTime',icon('time')+'Найти время','soft')+square('calView','filter','Настройки вида')+square('calMore','more','Действия')+'</div>'
+}
+function workspace(){
+ modal('Сменить пространство',names.map((p,j)=>row('space:'+j,'grid',p,j===db.space?icon('check'):'')).join('')+row('company','brief','Настройки пространства')+row('team','team','Участники и доступ'))
+ sheet.classList.add('atSpace')
+}
+function profile(){
+ modal('Александра Соколова',tag('Сотрудник · '+names[db.space])+row('account','user','Профиль')+row('theme','moon','Переключить тему')+row('logout','sent','Выйти'))
+ sheet.classList.add('atProfile')
+}
+function palette(){
+ modal('Поиск',inp('cmd','Поиск задач и проектов','','search',frames.tasks.search)+'<div id="cmdItems"></div>','',false,'input')
+ modalKind='palette';paletteItems()
+}
+function paletteItems(){
+ const term=val('cmd').toLowerCase(),match=s=>s.toLowerCase().includes(term)
+ const projects=db.projects.map((p,i)=>match(p)?row('page:'+(10+i),'folder',esc(p)):'').join('')
+ const list=baseTasks().filter(x=>match([x.title,x.note,x.tags,'СТ-'+x.id,people[x.who]].join(' '))).slice(0,20).map(x=>row('task:'+x.id,'todo',esc(x.title),'СТ-'+x.id)).join('')
+ E('#cmdItems').innerHTML=(projects?head('Проекты')+projects:'')+(list?head('Задачи')+list:'')+(!projects&&!list?empty('Ничего не найдено'):'')
+}
+function frameAction(k,i){
+ switch(k){
+ case 'profile':profile();break
+ case 'palette':palette();break
+ case 'account':modal('Профиль','<div class="identity"><span class="shell-avatar">АС</span>Александра Соколова</div>'+tag('Сотрудник · '+esc(names[db.space]))+row('workspace','grid','Сменить пространство')+row('big','menu','Крупный текст',db.big?'Вкл':'Выкл')+row('theme','moon','Сменить тему')+row('reset','bin','Сбросить данные вкладки')+tag('Локальные данные этой вкладки. Изменения не попадут в рабочий кабинет.'));break
+ case 'company':modal('Компания',tag(names[db.space])+row('workspace','grid','Пространства')+row('team','team','Участники и доступ')+row('settings','gear','Настройки'));break
+ case 'settings':modal(cal?'Настройки календаря':'Настройки задач',(cal?row('cals','cal','Календари и подписки')+row('external','link','Подключение календарей')+row('calView','filter','Отображение')+row('analytics','bars','Аналитика недели')+row('calMore','more','Все инструменты'):row('fields','filter','Отображение полей')+row('savedViews','star','Мои виды')+row('pmMore','more','Все инструменты'))+row('alerts','bell','Уведомления')+row('keys','key','Горячие клавиши')+row('account','user','Профиль'));break
+ case 'logout':modal('Завершить просмотр?','Окно закроет доступ к локальному примеру до следующего открытия. Сеанс в рабочем кабинете сохранится.',submit('exitView','Выйти'));break
+ case 'exitView':closeSheet();root.innerHTML='<div class="empty">'+logo+btn('resume','Вернуться в Суть','action')+'</div>';break
+ case 'resume':route();break
+ case 'help':modal('Помощь',row('tour','help','Показать тур заново')+row('keys','key','Горячие клавиши')+row('hub','grid','Модули'));break
+ case 'tour':{
+ const steps=cal?['Выберите «Создать» для события, видеовстречи или задачи.','Нажмите лупу рядом с «Создать». Попробуйте «Встреча завтра 15:00».','Откройте «Найти время» и отметьте участников.','Нажмите число задач над расписанием, чтобы открыть план дня.']:['Лупа рядом с «Новая задача» открывает общий поиск по задачам и проектам.','В строке быстрого создания выберите проект, доску и колонку.','Решения и собственные ответы доступны в «Моих согласованиях».']
+ const j=i||0
+ modal('Шаг '+(j+1)+' из '+steps.length,steps[j],btn('close','Закрыть','soft')+btn(j+1===steps.length?'close':'tour:'+(j+1),j+1===steps.length?'Готово':'Далее','action'));break}
  default:return false
  }
  return true
